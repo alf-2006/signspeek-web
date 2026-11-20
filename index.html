@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#06131c" />
+  <meta name="description" content="SIGNSPEEK — تجربة تفاعلية لفكرة قفاز حسّاسات يحوّل قاموسًا محددًا من إشارات اليد إلى نص وصوت على الهاتف." />
+  <title>SIGNSPEEK — إشارتك. مفهومة.</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preload" href="/assets/noto-arabic.ttf" as="font" type="font/ttf" crossorigin />
+</head>
+<body data-scene="0">
+  <a class="skip-link" href="#scene-title-0">تخطّ إلى المحتوى</a>
+  <div class="ambient" aria-hidden="true"><div class="aurora"></div><div class="grain"></div></div>
+  <header class="header">
+    <a class="brand" href="#" aria-label="SIGNSPEEK — العودة للبداية"><img src="/assets/logo-mark.png" alt="SIGNSPEEK" /></a>
+    <span class="header-note">من الحركة… إلى المعنى</span>
+    <div class="utility">
+      <button id="sound-toggle" class="icon-button" aria-label="تشغيل الصوت" aria-pressed="false"><span data-icon="sound"></span><span class="button-label">الصوت</span></button>
+      <button id="fullscreen-toggle" class="icon-button" aria-label="ملء الشاشة"><span data-icon="fullscreen"></span><span class="button-label">ملء الشاشة</span></button>
+    </div>
+  </header>
+  <main id="experience" aria-label="عرض SIGNSPEEK التفاعلي">
+    <div id="visual" class="visual-pane">
+      <div class="orbit-line orbit-line-one" aria-hidden="true"></div><div class="orbit-line orbit-line-two" aria-hidden="true"></div>
+      <div id="canvas-host" role="img" aria-label="نموذج القفاز ثلاثي الأبعاد"></div>
+      <div id="webgl-fallback" hidden><img src="/assets/glove-hero.webp" alt="تصور مرئي للقفاز" /><p>العرض الثلاثي الأبعاد مش متاح على الجهاز ده. تقدر تكمل الحكاية والديمو.</p></div>
+      <div class="model-loading" id="model-loading" role="status"><span class="loading-line"></span><span>بنجهّز القفاز…</span></div>
+      <div class="model-caption"><span class="status-dot"></span><span id="model-caption">قفاز SIGNSPEEK</span><span class="micro-label">INTERACTIVE / 3D</span></div>
+      <div id="part-markers" aria-hidden="true"><span data-part="flex">حسّاسات الانحناء</span><span data-part="motion">حسّاس الحركة</span><span data-part="controller">وحدة التحكم</span><span data-part="battery">البطارية</span></div>
+      <div class="model-toolbar" id="model-toolbar" hidden>
+        <button id="view-front" aria-label="زاوية أمامية">أمام</button><button id="view-back" aria-label="زاوية خلفية">خلف</button><button id="view-side" aria-label="زاوية جانبية">جانب</button><span class="divider"></span><button id="zoom-in" aria-label="تقريب القفاز">+</button><button id="zoom-out" aria-label="إبعاد القفاز">−</button><button id="reset-view" aria-label="إعادة زاوية القفاز"><span data-icon="replay"></span></button>
+      </div>
+      <span class="drag-hint" id="drag-hint" hidden>اسحب للدوران · قرّب لاكتشاف التفاصيل</span>
+    </div>
+    <section class="scene scene-intro active" data-index="0" aria-labelledby="scene-title-0">
+      <div class="scene-copy"><p class="eyebrow"><span></span>تواصل. من غير حواجز.</p><h1 id="scene-title-0" tabindex="-1"><span>إشارة واحدة.</span><span class="accent">تفتح حوار.</span></h1><p class="lead">مش كل الكلام بيتقال بصوت.<br />لكن كل إشارة تستحق تتفهم.</p><button class="primary" id="start-experience">ابدأ الحكاية <span data-icon="arrow"></span></button><p class="quiet-note">عرض تفاعلي لفكرة قفاز يقرّب المسافة بين الناس.</p></div>
+      <div class="giant-word" aria-hidden="true">SIGNSPEEK</div><div class="hero-coordinate" aria-hidden="true">HAND → SIGNAL → VOICE</div>
+    </section>
+    <section class="scene scene-problem" data-index="1" aria-labelledby="scene-title-1" hidden inert>
+      <div class="film-frame"><video id="problem-video" poster="/assets/communication-poster.jpg" playsinline preload="metadata" aria-label="مشهد تمثيلي مولّد بالذكاء الاصطناعي عن فجوة التواصل"><track kind="captions" src="/assets/communication-gap.ar.vtt" srclang="ar" label="العربية" /></video><div class="film-shade"></div><div class="film-topline"><span class="film-tag">مشهد تمثيلي · مولّد بالذكاء الاصطناعي</span><span class="film-tag english">THE COMMUNICATION GAP</span></div><p id="film-caption" class="film-caption" aria-live="polite">هو عنده كلام. الطرف التاني مش فاهم الإشارة.</p><button id="film-play" class="film-play" aria-label="تشغيل مشهد المشكلة"><span data-icon="play"></span></button><p id="film-status" class="film-status" role="status">مشهد تمثيلي للمشكلة — الحركات ليست ترجمة معتمدة.</p><div class="film-progress" aria-hidden="true"><span id="film-progress-bar"></span></div></div>
+      <div class="scene-copy problem-copy"><p class="eyebrow">المشكلة مش في الإشارة.</p><h2 id="scene-title-1" tabindex="-1"><span>في المسافة</span><span class="accent">بين لغتين.</span></h2><p class="lead">طلب بسيط… ممكن يقف عند حد مش فاهم لغة الإشارة.<br />إزاي نفتح باب للحوار؟</p><button class="text-button" data-next>شوف الفكرة <span data-icon="arrow"></span></button><p class="disclaimer">تمثيل للفكرة، مش توثيقًا حقيقيًا. الحركات ليست ترجمة معتمدة للغة الإشارة.</p></div>
+    </section>
+    <section class="scene scene-product" data-index="2" aria-labelledby="scene-title-2" hidden inert>
+      <div class="scene-copy"><p class="eyebrow">قريب من إيدك. أقرب لكلامك.</p><h2 id="scene-title-2" tabindex="-1"><span>الحركة.</span><span class="accent">لها معنى.</span></h2><p class="lead">قفاز بحسّاسات يقرأ انحناء الأصابع وحركة اليد.<br />والفكرة: يحوّل إشارات متدرّب عليها إلى كلام مفهوم.</p><div class="feature-line"><span>ارتديه</span><i></i><span>عبّر</span><i></i><span>تواصل</span></div><button class="primary" data-next>افتح القفاز <span data-icon="arrow"></span></button><p class="quiet-note">المجسّم قابل للدوران والتقريب — مش فيديو مسجّل.</p></div><div class="giant-word product-word" aria-hidden="true">BE HEARD.</div>
+    </section>
+    <section class="scene scene-internals" data-index="3" aria-labelledby="scene-title-3" hidden inert>
+      <div class="scene-copy"><p class="eyebrow">وراء كل حركة.</p><h2 id="scene-title-3" tabindex="-1"><span>تفاصيل صغيرة.</span><span class="accent">فرق كبير.</span></h2><p class="lead small-lead">افتح التصوّر. اكتشف طريق الإشارة من اليد للموبايل.</p><div class="component-picker" role="group" aria-label="اكتشاف مكونات التصور الداخلي"><button data-component="flex" aria-pressed="true"><span class="component-number">01</span><span>حسّاسات الانحناء</span><span class="component-arrow">↖</span></button><button data-component="motion" aria-pressed="false"><span class="component-number">02</span><span>حسّاس الحركة</span><span class="component-arrow">↖</span></button><button data-component="controller" aria-pressed="false"><span class="component-number">03</span><span>وحدة التحكم</span><span class="component-arrow">↖</span></button><button data-component="battery" aria-pressed="false"><span class="component-number">04</span><span>البطارية</span><span class="component-arrow">↖</span></button></div><p id="component-description" class="component-description" aria-live="polite">تلتقط انحناء الأصابع، علشان الحركة تتحوّل إلى إشارة قابلة للقراءة.</p><div class="inline-actions"><button id="explode-toggle" class="text-button" aria-pressed="true">اجمع القفاز <span data-icon="layers"></span></button><button id="explode-replay" class="text-button">أعد التفكيك <span data-icon="replay"></span></button></div><p class="disclaimer">تصوّر وظيفي توضيحي؛ المكونات ليست تفكيكًا هندسيًا معتمدًا للنموذج الخارجي.</p></div>
+    </section>
+    <section class="scene scene-demo" data-index="4" aria-labelledby="scene-title-4" hidden inert>
+      <div class="demo-visual"><div class="signal-rings" aria-hidden="true"><i></i><i></i><i></i></div><div class="phone"><div class="phone-screen"><div class="phone-top"><span class="english">9:41</span><span class="phone-indicators">▰ ▮▮▮</span></div><div class="phone-island"></div><div class="phone-app-header"><span class="phone-mark">S</span><strong class="english">SIGNSPEEK</strong><span class="connection"><i></i> ديمو</span></div><div class="phone-heading">إيدك بتقول…</div><div id="phone-gesture" class="gesture-orb" aria-hidden="true"><svg viewBox="0 0 120 120"><path d="M39 72V43c0-10 13-10 13 0V23c0-10 13-10 13 0v19-24c0-10 13-10 13 0v31-17c0-10 13-10 13 0v36c15-18 26-6 15 8l-21 25c-8 12-45 13-47-5l-4-21c-2-12 13-16 13-3" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><p id="phone-status" class="phone-status" aria-live="polite">جاهز لتجربة الفكرة</p><div class="message-card"><span>النص على الموبايل</span><p id="phone-message" dir="rtl">…</p><div class="waveform" id="waveform" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><button id="speak-message" aria-label="اسمع جملة محتاج مساعدة" disabled><span data-icon="sound"></span> اسمع الجملة</button></div><div class="phone-footer">إشارة ← نص ← صوت</div><div class="phone-home"></div></div></div><div class="signal-caption english">GESTURE / TEXT / SPEECH</div></div>
+      <div class="scene-copy"><p class="eyebrow">دلوقتي… الإشارة وصلت.</p><h2 id="scene-title-4" tabindex="-1"><span>من إيدك.</span><span class="accent">لصوتك.</span></h2><p class="lead">جرّب مشوار الفكرة: حركة تُقرأ،<br />نص يظهر، وصوت يوصل للطرف التاني.</p><div class="demo-steps" aria-label="خطوات الديمو"><span data-step="1">قراءة الإشارة</span><b>←</b><span data-step="2">نص</span><b>←</b><span data-step="3">صوت</span></div><button id="run-demo" class="primary">جرّب «محتاج مساعدة» <span data-icon="play"></span></button><p class="disclaimer">محاكاة تفاعلية لقاموس إشارات محدد. مش متصل بقفاز فعلي ومش ترجمة شاملة أو مثبتة الدقة للغة الإشارة.</p></div>
+    </section>
+    <section class="scene scene-outro" data-index="5" aria-labelledby="scene-title-5" hidden inert>
+      <div class="outro-copy"><p class="eyebrow">التواصل حق. والفكرة خطوة.</p><h2 id="scene-title-5" tabindex="-1"><span>إشارتك.</span><span class="accent">مفهومة.</span></h2><p class="lead">مش بنغيّر لغتك.<br />بنحاول نوسّع دايرة اللي يفهموها.</p><button id="restart-experience" class="text-button">شوف الحكاية من الأول <span data-icon="replay"></span></button></div><div class="giant-word outro-word" aria-hidden="true">SIGNSPEEK</div>
+    </section>
+  </main>
+  <nav class="scene-rail" aria-label="مشاهد العرض"><button data-go="0" aria-label="المشهد الأول: البداية" aria-current="step"><i></i><span>البداية</span></button><button data-go="1" aria-label="المشهد الثاني: المشكلة"><i></i><span>المشكلة</span></button><button data-go="2" aria-label="المشهد الثالث: القفاز"><i></i><span>القفاز</span></button><button data-go="3" aria-label="المشهد الرابع: التفاصيل"><i></i><span>التفاصيل</span></button><button data-go="4" aria-label="المشهد الخامس: التجربة"><i></i><span>التجربة</span></button><button data-go="5" aria-label="المشهد السادس: الختام"><i></i><span>الختام</span></button></nav>
+  <footer class="footer"><div class="scene-counter english"><span id="scene-count">01</span><span>/ 06</span></div><div class="footer-progress" aria-hidden="true"><span id="scene-progress"></span></div><div class="footer-actions"><button id="pause-toggle" class="icon-button" aria-label="إيقاف الحركة مؤقتًا" aria-pressed="false"><span data-icon="pause"></span></button><button id="replay-scene" class="icon-button" aria-label="إعادة المشهد"><span data-icon="replay"></span></button><span class="keyboard-hint">الأسهم للتنقّل · Space للإيقاف</span></div><div class="navigation-buttons"><button id="previous-scene" class="nav-button" aria-label="المشهد السابق" disabled><span data-icon="arrow-right"></span></button><button id="next-scene" class="nav-button" aria-label="المشهد التالي"><span>التالي</span><span data-icon="arrow"></span></button></div></footer>
+  <div class="transition-curtain" aria-hidden="true"><span>SIGNSPEEK</span></div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <noscript><div class="noscript">العرض التفاعلي محتاج JavaScript. SIGNSPEEK فكرة قفاز يترجم إشارات متدرّب عليها إلى نص وصوت. مش مترجم شامل للغة الإشارة.</div></noscript>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
